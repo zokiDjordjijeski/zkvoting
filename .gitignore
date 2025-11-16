@@ -1,0 +1,167 @@
+-----------------------------
+Core Node / Monorepo
+-----------------------------
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-debug.log*
+package-lock.json
+
+Remove the line above if you want to commit package-lock.json for reproducible installs
+dist/
+build/
+out/
+.tmp/
+.temp/
+logs/
+*.log
+*.pid
+*.seed
+*.pid.lock
+
+TypeScript
+*.tsbuildinfo
+
+Env files (keep secrets out of git)
+.env
+.env.*.local
+*.local
+
+OS artifacts
+.DS_Store
+Thumbs.db
+
+Editors/IDEs
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.iml
+
+-----------------------------
+Circuits (Circom / snarkjs)
+-----------------------------
+circuits//build/
+circuits//dist/
+circuits//out/
+circuits//target/
+circuits/**/cache/
+
+Circuit artifacts
+circuits//*.r1cs
+circuits//.sym
+circuits/**/.zkey
+circuits//*.zkey.json
+circuits//.ptau
+circuits/**/.wasm
+circuits//witness.wtns
+circuits//witness.bin
+circuits//proof.json
+circuits//public.json
+circuits//verification_key.json
+circuits//proving_key.json
+circuits//artifacts/
+circuits//powersOfTau*
+circuits//circuit_final.*
+circuits//zkey_*
+circuits/**/trusted_setup/
+
+If you must serve wasm/zkey from frontend, prefer copies under:
+frontend/public/zk/ and whitelist them like:
+!frontend/public/zk/*.wasm
+!frontend/public/zk/*.zkey
+-----------------------------
+Solidity / Hardhat / Foundry
+-----------------------------
+artifacts/
+cache/
+contracts/cache/
+typechain/
+typechain-types/
+coverage/
+coverage.json
+coverage.lcov
+flattened/
+broadcast/
+deployments/
+ignition/deployments/
+gasReporterOutput.json
+
+Foundry (optional)
+lib/
+out/
+forge-artifacts/
+
+-----------------------------
+Frontend (React / Next.js / Vite)
+-----------------------------
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/.vercel/
+frontend/coverage/
+frontend/.log
+frontend/.env
+frontend/.env.local
+frontend/.env..local
+
+Vite temp (if used)
+frontend/.vite/
+frontend/**/.vite/
+
+-----------------------------
+Backend (Node / Express / Nest)
+-----------------------------
+backend/node_modules/
+backend/dist/
+backend/build/
+backend/coverage/
+backend/.log
+backend/.env
+backend/.env.local
+backend/.env..local
+
+-----------------------------
+Scripts & Generated Data
+-----------------------------
+scripts//tmp/
+scripts//out/
+scripts//generated/
+scripts//artifacts/
+scripts/**/cache/
+
+Sensitive data (never commit)
+scripts//credentials*.json
+scripts//secrets*.json
+config//secrets*.json
+config//credentials*.json
+secrets/
+credentials/
+*.wtns
+*.wasm
+
+If you need to commit specific public assets, whitelist them with:
+!frontend/public/zk/README.md
+-----------------------------
+Misc build tools
+-----------------------------
+.eslintcache
+.nyc_output/
+.jest-cache/
+.jest/
+tmp/
+coverage/
+.cypress/
+playwright-report/
+test-results/
+
+Docker (optional)
+docker/.env
+docker/.log
+*.tar
+*.tgz
+
+End of .gitignore
